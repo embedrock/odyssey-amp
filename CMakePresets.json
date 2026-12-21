@@ -1,0 +1,35 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "m4-debug",
+      "displayName": "Cortex-M4 Debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/m4-debug",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/arm-none-eabi.cmake",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "m4-release",
+      "displayName": "Cortex-M4 Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/m4-release",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/arm-none-eabi.cmake",
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "m4-debug",
+      "configurePreset": "m4-debug"
+    },
+    {
+      "name": "m4-release",
+      "configurePreset": "m4-release"
+    }
+  ]
+}
