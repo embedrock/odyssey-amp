@@ -21,6 +21,6 @@ add_compile_definitions(
     __LOG_TRACE_IO_
 )
 
-add_subdirectory(firmware_m4)
-add_subdirectory(modules)
 add_subdirectory(port)
+add_subdirectory(modules)
+add_subdirectory(firmware_m4)

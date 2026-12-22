@@ -62,7 +62,7 @@ set(STARTUP_ASM "${CM4_DIR}/Core/Startup/startup_stm32mp157cacx.s")
 set(LINKER_SCRIPT "${CM4_DIR}/STM32MP157CACX_RAM.ld")
 
 set(APP_SOURCES
-    # "${CMAKE_CURRENT_SOURCE_DIR}/src/app.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/core/src/app.c"
 )
 
 add_executable(${TARGET_NAME}.elf
@@ -74,7 +74,7 @@ add_executable(${TARGET_NAME}.elf
 )
 
 target_include_directories(${TARGET_NAME}.elf PRIVATE
-    "${CMAKE_CURRENT_SOURCE_DIR}/include"
+    "${CMAKE_CURRENT_SOURCE_DIR}/core/include"
     "${CM4_DIR}/Core/Inc"
     "${HAL_DIR}/Inc"
     "${HAL_DIR}/Inc/Legacy"
@@ -91,18 +91,10 @@ target_link_options(${TARGET_NAME}.elf PRIVATE
     -Wl,-Map=${CMAKE_BINARY_DIR}/${TARGET_NAME}.map
 )
 
-#------------------------------------------------------------
-#------------- freertos platform specific config ------------
-#------------------------------------------------------------
-add_library(freertos_config INTERFACE)
-target_include_directories(freertos_config SYSTEM INTERFACE
-    ${CMAKE_SOURCE_DIR}/port/freertos_port
+target_link_libraries(${TARGET_NAME}.elf 
+    freertos_kernel
+    #freertos_support
 )
-
-set( FREERTOS_PORT GCC_ARM_CM4F CACHE STRING "FreeRTOS port" FORCE)
-set( FREERTOS_HEAP "4" CACHE STRING "" FORCE)
-
-
 
 
 add_custom_command(TARGET ${TARGET_NAME}.elf POST_BUILD

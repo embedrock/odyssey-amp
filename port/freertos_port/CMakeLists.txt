@@ -1,3 +1,13 @@
+add_library(freertos_config INTERFACE)
+target_include_directories(freertos_config SYSTEM INTERFACE
+    ${CMAKE_SOURCE_DIR}/port/freertos_port
+)
+
+set( FREERTOS_PORT GCC_ARM_CM4F CACHE STRING "FreeRTOS port" FORCE)
+set( FREERTOS_HEAP "4" CACHE STRING "" FORCE)
+
+
+
 add_library(freertos_support STATIC 
     freertos.c
     freertos_hook.c

@@ -24,6 +24,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "app.h"
 #include "openamp_log.h"
 #include "virt_uart.h"
 /* USER CODE END Includes */
@@ -113,6 +114,7 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
+  init();
   log_info("Virtual UART0 OpenAMP-rpmsg channel creation\r\n");
   if (VIRT_UART_Init(&huart0) != VIRT_UART_OK) {
     log_err("VIRT_UART_Init UART0 failed.\r\n");
@@ -134,6 +136,7 @@ int main(void)
   {
     Error_Handler();
   }
+  setup();
   /* USER CODE END 2 */
 
   /* Infinite loop */
