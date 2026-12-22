@@ -5,7 +5,6 @@ set(CM4_DIR "${BSP_DIR}/CM4")
 set(HAL_DIR "${BSP_DIR}/Drivers/STM32MP1xx_HAL_Driver")
 set(OPENAMP_DIR "${BSP_DIR}/Middlewares/Third_Party/OpenAMP")
 
-# 1. Сгенерированные CubeMX файлы и системная инициализация
 set(CORE_SOURCES
     "${CM4_DIR}/Core/Src/main.c"
     "${CM4_DIR}/Core/Src/gpio.c"
@@ -20,7 +19,6 @@ set(CORE_SOURCES
     "${BSP_DIR}/Common/System/system_stm32mp1xx.c"
 )
 
-# 2. Необходимые драйверы HAL (без лишней периферии)
 set(HAL_SOURCES
     "${HAL_DIR}/Src/stm32mp1xx_hal.c"
     "${HAL_DIR}/Src/stm32mp1xx_hal_cortex.c"
@@ -39,41 +37,30 @@ set(HAL_SOURCES
 #    "${HAL_DIR}/Src/stm32mp1xx_hal_tim_ex.c"
 )
 
-# 3. Ядро OpenAMP, Libmetal (generic) и виртуальный UART
 set(OPENAMP_SOURCES
     "${OPENAMP_DIR}/open-amp/lib/remoteproc/remoteproc_virtio.c"
-#    "${OPENAMP_DIR}/open-amp/lib/remoteproc/rsc_table_parser.c"
     "${OPENAMP_DIR}/open-amp/lib/rpmsg/rpmsg.c"
     "${OPENAMP_DIR}/open-amp/lib/rpmsg/rpmsg_virtio.c"
     "${OPENAMP_DIR}/open-amp/lib/virtio/virtio.c"
     "${OPENAMP_DIR}/open-amp/lib/virtio/virtqueue.c"
     "${OPENAMP_DIR}/libmetal/lib/device.c"
-#    "${OPENAMP_DIR}/libmetal/lib/dma.c"
     "${OPENAMP_DIR}/libmetal/lib/init.c"
     "${OPENAMP_DIR}/libmetal/lib/io.c"
-#    "${OPENAMP_DIR}/libmetal/lib/irq.c"
     "${OPENAMP_DIR}/libmetal/lib/log.c"
     "${OPENAMP_DIR}/libmetal/lib/shmem.c"
-#    "${OPENAMP_DIR}/libmetal/lib/system/generic/init.c"
-#    "${OPENAMP_DIR}/libmetal/lib/system/generic/io.c"
-#    "${OPENAMP_DIR}/libmetal/lib/system/generic/irq.c"
     "${OPENAMP_DIR}/libmetal/lib/system/generic/time.c"
-#    "${OPENAMP_DIR}/libmetal/lib/system/generic/cortexm/sys.c"
     "${OPENAMP_DIR}/libmetal/lib/system/generic/generic_io.c"
     "${OPENAMP_DIR}/libmetal/lib/system/generic/generic_device.c"
     "${OPENAMP_DIR}/libmetal/lib/system/generic/generic_init.c"
-#    "${OPENAMP_DIR}/libmetal/lib/system/generic/generic_shmem.c"
-#    "${OPENAMP_DIR}/libmetal/lib/system/generic/condition.c"
-    "${OPENAMP_DIR}/libmetal/lib/system/generic/template/sys.c"
+    #"${OPENAMP_DIR}/libmetal/lib/system/generic/template/sys.c"
+    "${CMAKE_SOURCE_DIR}/firmware_m4/core/src/metal_sys_port.c"
     "${OPENAMP_DIR}/virtual_driver/virt_uart.c"
     "${CM4_DIR}/OPENAMP/openamp_log.c"
 )
 
-# 4. Стартап и линкер-скрипт
 set(STARTUP_ASM "${CM4_DIR}/Core/Startup/startup_stm32mp157cacx.s")
 set(LINKER_SCRIPT "${CM4_DIR}/STM32MP157CACX_RAM.ld")
 
-# 5. Ваш прикладной код (добавляйте сюда новые файлы по мере разработки)
 set(APP_SOURCES
     # "${CMAKE_CURRENT_SOURCE_DIR}/src/app.c"
 )
