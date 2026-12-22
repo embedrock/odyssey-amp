@@ -1,0 +1,39 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the README at:
+// https://github.com/microsoft/vscode-dev-containers/tree/v0.231.6/containers/docker-existing-dockerfile
+{
+    "name":"STM32 Build Project",
+    "dockerComposeFile": "../compose.yaml",
+    "service": "stm32-dev",
+    "workspaceFolder": "/home/dev",
+    "shutdownAction": "stopCompose",
+    "overrideCommand": true,
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-python.python",
+				"ms-python.vscode-pylance",
+				"ms-vscode.cpptools",
+				"ms-vscode.cmake-tools",
+				"twxs.cmake",
+				"mcu-debug.debug-tracker-vscode",
+				"marus25.cortex-debug",
+                "llvm-vs-code-extensions.vscode-clangd",
+                "tintinweb.graphviz-interactive-preview"
+			],
+			"settings": {
+                "python.testing.pytestEnabled": true,
+                "python.testing.pytestArgs": [
+                    "test/pytest",
+                    "--fw-image=build/qemu/bl-mcu.elf",
+                    "-v"
+                ],
+                "python.testing.unittestEnabled": false,
+                "python.defaultInterpreterPath": "/usr/bin/python3"
+            }
+		}
+	},
+    "mounts": [
+//		"type=bind,source=/dev/bus/usb,target=/dev/bus/usb",
+		"type=bind,source=${localEnv:HOME}/.ssh,target=/root/.ssh,readonly"
+	]
+}
