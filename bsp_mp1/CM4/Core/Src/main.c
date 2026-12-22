@@ -36,7 +36,7 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-#define MAX_BUFFER_SIZE RPMSG_BUFFER_SIZE
+
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -47,23 +47,12 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-VIRT_UART_HandleTypeDef huart0;
-VIRT_UART_HandleTypeDef huart1;
 
-__IO FlagStatus VirtUart0RxMsg = RESET;
-uint8_t VirtUart0ChannelBuffRx[MAX_BUFFER_SIZE];
-uint16_t VirtUart0ChannelRxSize = 0;
-
-__IO FlagStatus VirtUart1RxMsg = RESET;
-uint8_t VirtUart1ChannelBuffRx[MAX_BUFFER_SIZE];
-uint16_t VirtUart1ChannelRxSize = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 /* USER CODE BEGIN PFP */
-void VIRT_UART0_RxCpltCallback(VIRT_UART_HandleTypeDef *huart);
-void VIRT_UART1_RxCpltCallback(VIRT_UART_HandleTypeDef *huart);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -79,7 +68,6 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-	unsigned int counter = 0;
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -115,27 +103,7 @@ int main(void)
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
   init();
-  log_info("Virtual UART0 OpenAMP-rpmsg channel creation\r\n");
-  if (VIRT_UART_Init(&huart0) != VIRT_UART_OK) {
-    log_err("VIRT_UART_Init UART0 failed.\r\n");
-    Error_Handler();
-  }
 
-  log_info("Virtual UART1 OpenAMP-rpmsg channel creation\r\n");
-  if (VIRT_UART_Init(&huart1) != VIRT_UART_OK) {
-    log_err("VIRT_UART_Init UART1 failed.\r\n");
-    Error_Handler();
-  }
-
-  /*Need to register callback for message reception by channels*/
-  if(VIRT_UART_RegisterCallback(&huart0, VIRT_UART_RXCPLT_CB_ID, VIRT_UART0_RxCpltCallback) != VIRT_UART_OK)
-  {
-   Error_Handler();
-  }
-  if(VIRT_UART_RegisterCallback(&huart1, VIRT_UART_RXCPLT_CB_ID, VIRT_UART1_RxCpltCallback) != VIRT_UART_OK)
-  {
-    Error_Handler();
-  }
   setup();
   /* USER CODE END 2 */
 
@@ -146,24 +114,6 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	  OPENAMP_check_for_message();
-
-	if (VirtUart0RxMsg) {
-	  VirtUart0RxMsg = RESET;
-	  VIRT_UART_Transmit(&huart0, VirtUart0ChannelBuffRx, VirtUart0ChannelRxSize);
-	  HAL_GPIO_WritePin(led1_GPIO_Port, led1_Pin, GPIO_PIN_RESET);
-	}
-
-	if (VirtUart1RxMsg) {
-	  VirtUart1RxMsg = RESET;
-	  VIRT_UART_Transmit(&huart1, VirtUart1ChannelBuffRx, VirtUart1ChannelRxSize);
-	  HAL_GPIO_WritePin(led1_GPIO_Port, led1_Pin, GPIO_PIN_SET);
-	}
-
-	if(counter++ == 500000) {
-		HAL_GPIO_TogglePin(led0_GPIO_Port, led0_Pin);
-		counter = 0;
-	}
   }
   /* USER CODE END 3 */
 }
@@ -233,27 +183,6 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
-void VIRT_UART0_RxCpltCallback(VIRT_UART_HandleTypeDef *huart)
-{
-
-    log_info("Msg received on VIRTUAL UART0 channel:  %s \n\r", (char *) huart->pRxBuffPtr);
-
-    /* copy received msg in a variable to sent it back to master processor in main infinite loop*/
-    VirtUart0ChannelRxSize = huart->RxXferSize < MAX_BUFFER_SIZE? huart->RxXferSize : MAX_BUFFER_SIZE-1;
-    memcpy(VirtUart0ChannelBuffRx, huart->pRxBuffPtr, VirtUart0ChannelRxSize);
-    VirtUart0RxMsg = SET;
-}
-
-void VIRT_UART1_RxCpltCallback(VIRT_UART_HandleTypeDef *huart)
-{
-
-    log_info("Msg received on VIRTUAL UART1 channel:  %s \n\r", (char *) huart->pRxBuffPtr);
-
-    /* copy received msg in a variable to sent it back to master processor in main infinite loop*/
-    VirtUart1ChannelRxSize = huart->RxXferSize < MAX_BUFFER_SIZE? huart->RxXferSize : MAX_BUFFER_SIZE-1;
-    memcpy(VirtUart1ChannelBuffRx, huart->pRxBuffPtr, VirtUart1ChannelRxSize);
-    VirtUart1RxMsg = SET;
-}
 /* USER CODE END 4 */
 
 /**

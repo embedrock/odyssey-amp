@@ -1,6 +1,16 @@
 {
   "version": 3,
   "configurePresets": [
+      {
+      "name": "qemu",
+      "displayName": "Cortex-M4 QEMU",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/m4-qemu",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/arm-none-eabi.cmake",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
     {
       "name": "m4-debug",
       "displayName": "Cortex-M4 Debug",
@@ -23,6 +33,10 @@
     }
   ],
   "buildPresets": [
+    {
+      "name": "qemu",
+      "configurePreset": "qemu"
+    },
     {
       "name": "m4-debug",
       "configurePreset": "m4-debug"

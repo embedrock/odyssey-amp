@@ -1,0 +1,38 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "cmake",
+			"label": "CMake: configure",
+			"command": "configure",
+			"preset": "m4-debug",
+			"problemMatcher": [],
+			"detail": "CMake template configure task",
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			}
+		},
+		{
+			"label": "Run qemu-arm",
+			"type": "shell",
+			"command": "qemu-system-arm",
+			"args": [
+				"-M", "netduinoplus2",
+				"-nographic", 
+				"-serial", "mon:stdio",
+                "-gdb", "tcp::1234", "-S",  
+				"-device", "loader,file=${command:cmake.launchTargetPath},cpu-num=0"
+				//"-kernel", "${workspaceFolder}/build/m4-debug/firmware_m4/${command:cmake.launchTargetFilename}",
+				//"-device", "loader,file=/home/dev/samples/app_signed_qemu_v1.bin,addr=0x08040000,force-raw=on",
+				//"-device", "loader,file=/home/dev/samples/app_signed_qemu_v2.bin,addr=0x08080000,force-raw=on"
+			],
+			"isBackground": true,
+			"problemMatcher": {
+				"pattern": [ { "regexp": ".", "file": 1, "location": 2, "message": 3 } ],
+				"background": { "activeOnStart": true, "beginsPattern": "^.*", "endsPattern": "^$"
+				}
+			}
+		},
+	]
+}

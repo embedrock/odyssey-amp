@@ -59,7 +59,9 @@ set(OPENAMP_SOURCES
 )
 
 set(STARTUP_ASM "${CM4_DIR}/Core/Startup/startup_stm32mp157cacx.s")
-set(LINKER_SCRIPT "${CM4_DIR}/STM32MP157CACX_RAM.ld")
+
+#set(LINKER_SCRIPT "${CM4_DIR}/STM32MP157CACX_RAM.ld")
+set(LINKER_SCRIPT "${CM4_DIR}/STM32F407XX_FLASH.ld")
 
 set(APP_SOURCES
     "${CMAKE_CURRENT_SOURCE_DIR}/core/src/app.c"
@@ -93,7 +95,7 @@ target_link_options(${TARGET_NAME}.elf PRIVATE
 
 target_link_libraries(${TARGET_NAME}.elf 
     freertos_kernel
-    #freertos_support
+    freertos_support
 )
 
 
