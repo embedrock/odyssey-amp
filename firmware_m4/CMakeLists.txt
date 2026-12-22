@@ -91,6 +91,20 @@ target_link_options(${TARGET_NAME}.elf PRIVATE
     -Wl,-Map=${CMAKE_BINARY_DIR}/${TARGET_NAME}.map
 )
 
+#------------------------------------------------------------
+#------------- freertos platform specific config ------------
+#------------------------------------------------------------
+add_library(freertos_config INTERFACE)
+target_include_directories(freertos_config SYSTEM INTERFACE
+    ${CMAKE_SOURCE_DIR}/port/freertos_port
+)
+
+set( FREERTOS_PORT GCC_ARM_CM4F CACHE STRING "FreeRTOS port" FORCE)
+set( FREERTOS_HEAP "4" CACHE STRING "" FORCE)
+
+
+
+
 add_custom_command(TARGET ${TARGET_NAME}.elf POST_BUILD
     COMMAND ${CMAKE_SIZE} $<TARGET_FILE:${TARGET_NAME}.elf>
 )

@@ -22,3 +22,5 @@ add_compile_definitions(
 )
 
 add_subdirectory(firmware_m4)
+add_subdirectory(modules)
+add_subdirectory(port)
