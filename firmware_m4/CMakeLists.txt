@@ -94,3 +94,19 @@ target_link_options(${TARGET_NAME}.elf PRIVATE
 add_custom_command(TARGET ${TARGET_NAME}.elf POST_BUILD
     COMMAND ${CMAKE_SIZE} $<TARGET_FILE:${TARGET_NAME}.elf>
 )
+
+# ssh-copy-id debian@192.168.1.50
+set(BOARD_HOST "debian@192.168.1.50" CACHE STRING "SSH target for board deploy")
+set(RPROC_DIR "/sys/class/remoteproc/remoteproc0")
+
+add_custom_target(deploy
+    COMMAND scp $<TARGET_FILE:${TARGET_NAME}.elf> ${BOARD_HOST}:/lib/firmware/
+    COMMAND ssh ${BOARD_HOST} "echo stop | sudo tee ${RPROC_DIR}/state || true"
+    COMMAND ssh ${BOARD_HOST} "echo ${TARGET_NAME}.elf | sudo tee ${RPROC_DIR}/firmware"
+    COMMAND ssh ${BOARD_HOST} "echo start | sudo tee ${RPROC_DIR}/state"
+    COMMAND ssh ${BOARD_HOST} "sleep 0.2 && sudo cat /sys/kernel/debug/remoteproc/remoteproc0/trace0"
+
+    DEPENDS ${TARGET_NAME}.elf
+    COMMENT "Deploying ${TARGET_NAME}.elf to ${BOARD_HOST} and starting M4..."
+)
+
