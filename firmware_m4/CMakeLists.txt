@@ -8,6 +8,7 @@ set(OPENAMP_DIR "${BSP_DIR}/Middlewares/Third_Party/OpenAMP")
 set(CORE_SOURCES
     "${CM4_DIR}/Core/Src/main.c"
     "${CM4_DIR}/Core/Src/gpio.c"
+    "${CM4_DIR}/Core/Src/stm32mp1xx_hal_timebase_tim.c"
     "${CM4_DIR}/Core/Src/ipcc.c"
     "${CM4_DIR}/OPENAMP/openamp.c"
     "${CM4_DIR}/OPENAMP/mbox_ipcc.c"
@@ -33,8 +34,8 @@ set(HAL_SOURCES
     "${HAL_DIR}/Src/stm32mp1xx_hal_pwr_ex.c"
     "${HAL_DIR}/Src/stm32mp1xx_hal_rcc.c"
     "${HAL_DIR}/Src/stm32mp1xx_hal_rcc_ex.c"
-#    "${HAL_DIR}/Src/stm32mp1xx_hal_tim.c"
-#    "${HAL_DIR}/Src/stm32mp1xx_hal_tim_ex.c"
+    "${HAL_DIR}/Src/stm32mp1xx_hal_tim.c"
+    "${HAL_DIR}/Src/stm32mp1xx_hal_tim_ex.c"
 )
 
 set(OPENAMP_SOURCES
@@ -60,8 +61,8 @@ set(OPENAMP_SOURCES
 
 set(STARTUP_ASM "${CM4_DIR}/Core/Startup/startup_stm32mp157cacx.s")
 
-#set(LINKER_SCRIPT "${CM4_DIR}/STM32MP157CACX_RAM.ld")
-set(LINKER_SCRIPT "${CM4_DIR}/STM32F407XX_FLASH.ld")
+set(LINKER_SCRIPT "${CM4_DIR}/STM32MP157CACX_RAM.ld")
+#set(LINKER_SCRIPT "${CM4_DIR}/STM32F407XX_FLASH.ld")
 
 set(APP_SOURCES
     "${CMAKE_CURRENT_SOURCE_DIR}/core/src/app.c"
