@@ -90,6 +90,11 @@ target_include_directories(${TARGET_NAME}.elf PRIVATE
     "${OPENAMP_DIR}/virtual_driver"
 )
 
+target_compile_definitions(${TARGET_NAME}.elf PRIVATE
+    OPENAMP_send=rpmsg_send
+    OPENAMP_destroy_ept=rpmsg_destroy_ept
+)
+
 target_link_options(${TARGET_NAME}.elf PRIVATE
     -T${LINKER_SCRIPT}
     -Wl,-Map=${CMAKE_BINARY_DIR}/${TARGET_NAME}.map
