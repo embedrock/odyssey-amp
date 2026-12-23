@@ -61,9 +61,8 @@ void blink_task(void* param){
 }
 
 void openamp_task(void* param){
-    OPENAMP_check_for_message();
-
     while(1){
+        OPENAMP_check_for_message();
         if (VirtUart0RxMsg) {
         VirtUart0RxMsg = RESET;
         VIRT_UART_Transmit(&huart0, VirtUart0ChannelBuffRx, VirtUart0ChannelRxSize);
@@ -80,8 +79,10 @@ void openamp_task(void* param){
 }
 
 void setup(void){
-    xTaskCreate(blink_task,  "cli_task", configMINIMAL_STACK_SIZE * 16, NULL, 1, NULL);
-//    xTaskCreate(openamp_task,  "amp_task", configMINIMAL_STACK_SIZE * 16, NULL, 1, NULL);
+    if(xTaskCreate(blink_task,  "cli_task", configMINIMAL_STACK_SIZE * 4, NULL, 1, NULL) != pdPASS){
+        HAL_GPIO_TogglePin(led1_GPIO_Port, led1_Pin);
+    }
+    xTaskCreate(openamp_task,  "amp_task", configMINIMAL_STACK_SIZE * 16, NULL, 1, NULL);
 
     vTaskStartScheduler();
 }

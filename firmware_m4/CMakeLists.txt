@@ -57,6 +57,7 @@ set(OPENAMP_SOURCES
     "${CMAKE_SOURCE_DIR}/firmware_m4/core/src/metal_sys_port.c"
     "${OPENAMP_DIR}/virtual_driver/virt_uart.c"
     "${CM4_DIR}/OPENAMP/openamp_log.c"
+    "${CM4_DIR}/OPENAMP/openamp.c"
 )
 
 set(STARTUP_ASM "${CM4_DIR}/Core/Startup/startup_stm32mp157cacx.s")
@@ -79,6 +80,7 @@ add_executable(${TARGET_NAME}.elf
 target_include_directories(${TARGET_NAME}.elf PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/core/include"
     "${CM4_DIR}/Core/Inc"
+    "${CM4_DIR}/OPENAMP"
     "${HAL_DIR}/Inc"
     "${HAL_DIR}/Inc/Legacy"
     "${BSP_DIR}/Drivers/CMSIS/Device/ST/STM32MP1xx/Include"
@@ -86,7 +88,6 @@ target_include_directories(${TARGET_NAME}.elf PRIVATE
     "${OPENAMP_DIR}/open-amp/lib/include"
     "${OPENAMP_DIR}/libmetal/lib/include"
     "${OPENAMP_DIR}/virtual_driver"
-    "${CM4_DIR}/OPENAMP"
 )
 
 target_link_options(${TARGET_NAME}.elf PRIVATE
@@ -97,6 +98,8 @@ target_link_options(${TARGET_NAME}.elf PRIVATE
 target_link_libraries(${TARGET_NAME}.elf 
     freertos_kernel
     freertos_support
+    
+    microros_support
 )
 
 
